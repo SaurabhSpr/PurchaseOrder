@@ -1,0 +1,12 @@
+[
+  { "soNumber": "SO2001", "customer": "John Doe", "amount": 230.75 },
+  { "soNumber": "SO2002", "customer": "Jane Smith", "amount": 540.00 },
+  { "soNumber": "SO2003", "customer": "Michael Johnson", "amount": 1200.50 },
+  { "soNumber": "SO2004", "customer": "Emily Davis", "amount": 330.25 },
+  { "soNumber": "SO2005", "customer": "David Wilson", "amount": 890.00 },
+  { "soNumber": "SO2006", "customer": "Sophia Brown", "amount": 760.40 },
+  { "soNumber": "SO2007", "customer": "James Miller", "amount": 1500.00 },
+  { "soNumber": "SO2008", "customer": "Olivia Taylor", "amount": 640.90 },
+  { "soNumber": "SO2009", "customer": "Daniel Anderson", "amount": 470.00 },
+  { "soNumber": "SO2010", "customer": "Ava Martinez", "amount": 980.30 }
+]

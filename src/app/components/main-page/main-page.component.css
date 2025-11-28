@@ -1,0 +1,118 @@
+.dashboard-container {
+  padding: 0px 10px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.dashboard-header {
+  text-align: center;
+  /* margin-bottom: 50px; */
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  color: #1e293b;
+  font-weight: 600;
+  /* margin-bottom: 8px; */
+}
+
+.dashboard-subtitle {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.cards-grid {
+  display: grid;
+  /* grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 5px 0;
+}
+
+.module-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color:bisque;
+}
+
+.module-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgb(237, 169, 85);
+}
+
+.module-card.coming-soon {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.module-card.coming-soon:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.card-icon.approve { background: linear-gradient(135deg, #10b981, #059669); }
+.card-icon.search  { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.card-icon.locked  { background: linear-gradient(135deg, #94a3b8, #64748b); }
+
+.module-card h3 {
+  font-size: 1.25rem;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.module-card p {
+  font-size: 0.94rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card-arrow {
+  font-size: 1.8rem;
+  color: #94a3b8;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.module-card:hover .card-arrow {
+  color: #3b82f6;
+  transform: translateX(8px);
+}
+
+.card-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f59e0b;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}

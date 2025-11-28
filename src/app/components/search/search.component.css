@@ -1,0 +1,7 @@
+.main {
+  flex: 1;
+  padding: 10px;
+  background-color: white;
+  border-radius: 10px;
+  height: 100%;
+}

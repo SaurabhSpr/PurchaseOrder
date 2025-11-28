@@ -1,0 +1,69 @@
+<div class="sidebar-wrapper" [ngClass]="{ 'collapsed': isSidebarShow }">
+  <aside>
+    <div class="inside-sidebar">
+      <!-- Toggle Button -->
+      <button (click)="toggleSidebar()" class="toggle-button">
+        <i class="bi" [ngClass]="isSidebarShow ? 'bi-arrow-right-circle' : 'bi-arrow-left-circle'" class="menu-toggle-button"></i>
+      </button>
+
+      <div class="sidebar-content">
+        <!-- <div *ngIf="role" [routerLink]="'/ocr'" routerLinkActive="active-link" (click)="navigateToOCR()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-text"></i>
+              <p *ngIf="!isSidebarCollapsed" style="margin-left: 7%;">OCR</p>
+            </div>
+          </a>
+        </div> -->
+        <div [routerLink]="'/scan-dashboard'" routerLinkActive="active-link" (click)="navigateToFetchAI()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-text"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%;">Fetch AI</p>
+            </div>
+          </a>
+        </div>      
+        <div [routerLink]="'/get-customer'" routerLinkActive="active-link" (click)="navigateToGetCustomer()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-text"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%;">Get Customer</p>
+            </div>
+          </a>
+        </div>  
+        <div [routerLink]="'/fores-customer'" routerLinkActive="active-link" (click)="navigateToGetForesCustomer()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-text"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%;">Fores Get Customer</p>
+            </div>
+          </a>
+        </div>
+        <div [routerLink]="'/purchase-order'" routerLinkActive="active-link" (click)="navigateToGetPurchaseOrder()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-ruled"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%;">PO</p>
+            </div>
+          </a>
+        </div>
+        <div [routerLink]="'/po-main'" routerLinkActive="active-link" (click)="navigateToGetPurchaseOrderMain()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-file-earmark-spreadsheet"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%;">PO Main</p>
+            </div>
+          </a>
+        </div>   
+                <div [routerLink]="'/login'" routerLinkActive="active-link" (click)="logout()" class="pointer sidebar-div">
+          <a>
+            <div style="display: flex;">
+              <i class="bi bi-box-arrow-left"></i>
+              <p *ngIf="!isSidebarShow" style="margin-left: 7%; color: red;">Log Out</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

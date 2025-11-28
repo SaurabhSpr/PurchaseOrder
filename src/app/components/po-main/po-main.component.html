@@ -1,0 +1,193 @@
+<div>
+  <!-- <button (click)="getallPoMethod()">Po Get</button> -->
+  <div *ngIf="loading">loading Purchase Orders........</div>
+<div class="container p-2">
+  <div class="header-div" >
+    <div>
+      <h2 class="text-xl font-bold mb-3">SAP Purchase Orders</h2>
+    </div>
+    <!-- <div>
+      <div class="text-sm text-gray-600 mt-2">
+        Wake word listening: 
+        <span [style.color]="isListening ? 'green' : 'red'">
+          {{ isListening ? 'Active 🎙️' : 'Idle 💤' }}
+        </span>
+      </div>
+    </div> -->
+    <div>
+      <!-- Search -->
+        <div class="flex gap-2 mb-4">
+          <!-- <input type="text"
+                [(ngModel)]="searchValue"
+                placeholder="Search by PO Number"
+                class="border p-2 w-1/3 rounded" /> -->
+                <input type="text"
+            [(ngModel)]="searchValue"
+            (input)="searchPO()"
+            placeholder="Search by PO Number"
+            class="border p-2 w-1/3 rounded" />
+
+          <!-- <button class="bg-blue-500 text-black px-4 py-2 rounded">Search</button> -->
+          <!-- 🎤 Mic Button -->
+        
+        
+        </div>
+    </div>
+    <div>
+      <button class="bg-green-600 text-black px-4 py-2 rounded flex items-center gap-2" (click)="startListening()">
+          <i class="pi pi-microphone"></i> {{ isListening ? 'Listening...' : 'Speak' }}
+        </button>
+    </div>
+    <span *ngIf="isListening" class="text-blue-600 font-semibold">Say "Show PO 3”</span>
+  </div>
+  
+  
+
+
+  
+
+  <!-- PO Table -->
+   <div style="overflow-y: auto; height: 66vh;">
+  <table style="width: 100%;font-size: 14px; line-height: 1.4;" class="w-full border-collapse border border-gray-400">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="border p-2">Sr No.</th>
+        <th class="border p-2">PO Number</th>
+        <th class="border p-2">Vendor Acc No</th>
+        <th class="border p-2">Vendor Name</th>
+        <th class="border p-2">Amount</th>
+        <th class="border p-2">Currency</th>
+        <th class="border p-2">Doc Type</th>
+        <th class="border p-2">Release Status</th>
+        <th class="border p-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of filteredDataa; let i = index" class="hover:bg-gray-100 cursor-pointer">
+        <td class="border p-2">{{ i + 1 + (currentPage * pageSize) }}</td>
+        <td class="border p-2">{{ po.Purchase_Order }}</td>
+        <td class="border p-2">{{ po.Vendor_Account_Number }}</td>
+        <td class="border p-2">{{ po.Name1 }}</td>
+        <td class="border p-2">{{ po.Amount }}</td>
+        <td class="border p-2">{{ po.Currency_Key }}</td>
+        <td class="border p-2">{{ po.Purchasing_Doc_Type }}</td>
+        <td class="border p-2">{{ po.Rel_status }}</td>
+        <td class="border p-2 text-blue-600 underline">
+          <button (click)="openModal(po)" style="border-radius: 30px; background-color: aquamarine;">
+            <i class="pi pi-eye"></i>
+          </button>
+          <button (click)="downloadPdf(po.Purchase_Order)" style="border-radius: 30px; background-color:cornflowerblue;margin-left: 2%;">
+            <i class="pi pi-file-pdf"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination controls -->
+<div style="text-align:center; margin-top: 10px;">
+  <button (click)="onPreviousPage()" [disabled]="currentPage === 0">
+    ⬅️ Previous
+  </button>
+  <span style="margin: 0 10px;">Page {{ currentPage + 1 }}</span>
+  <button (click)="onNextPage()" [disabled]="filteredDataa.length < pageSize">
+    Next ➡️
+  </button>
+</div>
+
+   <!-- <div style=" overflow-y: auto; height: 57vh;">
+  <table style="width: 100%;" class="w-full border-collapse border border-gray-400">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="border p-2">Sr No.</th>
+        <th class="border p-2">PO Number</th>
+        <th class="border p-2">Vendor Acc No</th>
+         <th class="border p-2">Vendor name</th>
+         <th class="border p-2">Ammount</th>
+        <th class="border p-2">Currency</th>
+        
+        <th class="border p-2">Doc Type</th>
+        <th class="border p-2">Release Status</th>
+        <th class="border p-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of filteredDataa;let i = index"  class="hover:bg-gray-100 cursor-pointer">
+        <td (click)="openModal(po)" class="border p-2">{{ i+1 }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Purchase_Order }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Vendor_Account_Number }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Name1 }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Amount }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Currency_Key }}</td>
+        
+        <td (click)="openModal(po)" class="border p-2">{{ po.Purchasing_Doc_Type }}</td>
+        <td (click)="openModal(po)" class="border p-2">{{ po.Rel_status }}</td>
+        <td  class="border p-2 text-blue-600 underline">
+          <button (click)="openModal(po)" style="border-radius: 30px; background-color: aquamarine;"><i class="pi pi-eye"></i>
+          </button><button (click)="downloadPdf(po.Purchase_Order)" style="border-radius: 30px; background-color:cornflowerblue;margin-left: 2%;"><i class="pi pi-file-pdf"></i></button></td>
+      </tr>
+    </tbody>
+  </table>
+  </div> -->
+</div>
+
+
+
+</div>
+<!-- <p-dialog header="Purchase Order Details" [(visible)]="showModal" [modal]="true" [style]="{width: '50vw'}">
+  <div class="bg-white p-6 rounded shadow-lg w-1/2">
+    <table class="w-full border-collapse border border-gray-300">
+      <tr><td class="border p-2 font-bold">PO Number</td><td class="border p-2">{{ selectedPO?.Purchase_Order }}</td></tr>
+      <tr><td class="border p-2 font-bold">Release Ind</td><td class="border p-2">{{ selectedPO?.Rel_ind }}</td></tr>
+      <tr><td class="border p-2 font-bold">Release Status</td><td class="border p-2">{{ selectedPO?.Rel_status }}</td></tr>
+      <tr><td class="border p-2 font-bold">Created by</td><td class="border p-2">{{ selectedPO?.Created_by }}</td></tr>
+      <tr><td class="border p-2 font-bold">Purchasing Group</td><td class="border p-2">{{ selectedPO?.Purchasing_Group }}</td></tr>
+      <tr><td class="border p-2 font-bold">Exchange Rate</td><td class="border p-2">{{ selectedPO?.Exchange_Rate }}</td></tr>
+      <tr><td class="border p-2 font-bold">Currency_Key</td><td class="border p-2">{{ selectedPO?.Currency_Key }}</td></tr>
+      <tr><td class="border p-2 font-bold">Vendor_Account_Number</td><td class="border p-2">{{ selectedPO?.Vendor_Account_Number }}</td></tr>
+      <tr><td class="border p-2 font-bold">Purchasing_Doc_Type</td><td class="border p-2">{{ selectedPO?.Purchasing_Doc_Type }}</td></tr>
+      <tr><td class="border p-2 font-bold">Company_Code</td><td class="border p-2">{{ selectedPO?.Company_Code }}</td></tr>
+      <tr><td class="border p-2 font-bold">Purchasing_Organization</td><td class="border p-2">{{ selectedPO?.Purchasing_Organization }}</td></tr>
+    </table>
+
+    <div class="text-right mt-4">
+      <button style="background-color: green;" class="bg-red-500 text-black px-4 py-2 rounded" >Approved</button>
+      <button style="background-color: red; margin-left: 1%;" class="bg-red-500 text-black px-4 py-2 rounded" >Reject</button>
+      <button style="margin-left: 1%;" class="bg-red-500 text-black px-4 py-2 rounded" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</p-dialog> -->
+<p-dialog header="Purchase Order PDF"
+          [(visible)]="showModal"
+          [modal]="true"
+          [style]="{width: '80vw', height: '80vh'} "closable="false">
+
+  <div class="bg-white rounded shadow-lg w-full h-full">
+    <ng-container *ngIf="!loading; else loadingTemplate">
+      <ng-container *ngIf="pdfUrl; else noPdf">
+        <iframe [src]="pdfUrl"
+                width="100%"
+                height="600px"
+                style="border:none;"></iframe>
+      </ng-container>
+      <ng-template #noPdf>
+        <p class="text-center text-gray-500">No PDF available for this PO.</p>
+      </ng-template>
+    </ng-container>
+
+    <ng-template #loadingTemplate>
+      <p class="text-center p-4">Loading PDF...</p>
+    </ng-template>
+    <div class="text-right mt-4">
+      <button style="background-color: green;" class="bg-red-500 text-black px-4 py-2 rounded" (click)="approvePo()" >Approve</button>
+      <button style="background-color: red; margin-left: 1%;" class="bg-red-500 text-black px-4 py-2 rounded" >Reject</button>
+      <button style="margin-left: 1%;" class="bg-red-500 text-black px-4 py-2 rounded" (click)="closeModal()">Close</button>
+    </div>
+
+    <!-- <div class="text-right mt-3">
+      <button class="bg-gray-400 text-black px-4 py-2 rounded"
+              (click)="closeModal()">Close</button>
+    </div> -->
+  </div>
+</p-dialog>

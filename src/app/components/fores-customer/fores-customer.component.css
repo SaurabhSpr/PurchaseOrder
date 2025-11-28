@@ -1,0 +1,223 @@
+/* From Uiverse.io by cssbuttons-io */ 
+/* button {
+  background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+  box-sizing: border-box;
+  color: #ffffff;
+  margin-left: 1%;
+  font-size: 18px;
+  justify-content: center;
+  line-height: 1em;
+  max-width: 100%;
+  min-width: 100px;
+  padding: 3px;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s;
+} */
+
+
+
+
+.search-bar-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;              /* allow wrapping on smaller screens */
+  background: #2c2f34;
+  border-radius: 24px;
+  padding: 8px 12px;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.search-input {
+  flex: 1;
+  background: #45474d;
+  color: #fff;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 20px;
+  margin-right: 8px;
+  min-width: 180px;             /* prevent shrinking too small */
+}
+
+.search-btn,
+.voice-btn,
+.repeat-btn,
+.stop-btn {
+  background: #45474d;
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 50%;
+  margin-left: 6px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.search-btn:hover,
+.voice-btn:hover,
+.repeat-btn:hover {
+  background: #5a5c62;
+}
+
+.pi {
+  margin-right: 4px;
+}
+
+.search-input::placeholder {
+  color: #bbb;
+}
+
+/* 🔹 MOBILE RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+  .search-bar-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+  }
+
+  .search-input {
+    flex: 1 1 100%;
+    margin: 0 0 8px 0;         /* add spacing below input */
+  }
+
+  .search-btn,
+  .voice-btn,
+  .stop-btn {
+    border-radius: 12px;       /* slightly less rounded for buttons */
+    flex: 1;                   /* spread icons evenly */
+    margin: 4px;
+  }
+
+  .search-btn {
+    order: 3;                  /* search icon goes to the rightmost position */
+  }
+
+  .voice-btn {
+    order: 2;
+  }
+
+  .stop-btn {
+    order: 1;
+  }
+}
+
+
+/* table css */
+
+/* Container spacing */
+.table-container {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  height: 65vh;
+}
+
+/* Table base */
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+/* Header */
+.custom-table thead {
+  background-color: #bbb; /* Blue header */
+  color:black;
+}
+
+.custom-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Rows */
+.custom-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+/* Alternate row colors */
+.custom-table tbody tr:nth-child(even) {
+  background-color: #f9f9ff;
+}
+
+.custom-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Hover effect */
+.custom-table tbody tr:hover {
+  background-color: #eef2ff;
+  transition: background-color 0.3s ease;
+}
+
+
+/* new */
+.search-search-input {
+  margin: 5px;
+  padding: 6px 10px;
+  border: 2px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  width: 220px;
+  transition: all 0.3s ease;
+}
+
+.export-btn {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin-right: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.export-btn:hover {
+  background-color: #125aa3;
+}
+
+
+/* email */
+
+.share-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.share-btn.email i {
+  color: #0072c6; /* Outlook blue */
+}
+
+.share-btn.whatsapp i {
+  color: #25D366; /* WhatsApp green */
+}
+
+.share-btn:hover i {
+  opacity: 0.7;
+}

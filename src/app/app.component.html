@@ -1,0 +1,47 @@
+<!-- <div class="container-fluid">
+  <div class="headerComponent" style="display: flex">
+    <div class="menu-icon" (click)="toggleSidebar()" >
+      <i class="bi bi-list"></i>
+    </div>
+    <div style="width: 100%">
+      <app-header></app-header>
+    </div>
+  </div>
+
+  <div class="content">
+    <app-sidebar class="sidebar" *ngIf="((!isMobileView || isSidebarVisible))"
+    (linkClicked)="onSidebarLinkClick()">
+    </app-sidebar>
+
+    <div class="main-page" >
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div> -->
+<div class="container-fluid">
+
+  <!-- ✅ SHOW HEADER ONLY IF NOT LOGIN -->
+  <div *ngIf="showLayout" class="headerComponent" style="display: flex">
+    <div class="menu-icon" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </div>
+    <div style="width: 100%">
+      <app-header></app-header>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ✅ SHOW SIDEBAR ONLY IF NOT LOGIN -->
+    <!-- <app-sidebar
+      class="sidebar"
+      *ngIf="showLayout && (!isMobileView || isSidebarVisible)"
+      (linkClicked)="onSidebarLinkClick()">
+    </app-sidebar> -->
+
+    <div class="main-page">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,14 @@
+<div class="container">
+    <div class="upload-container">
+  <h2>Upload Purchase Order PDF</h2>
+  <!-- <input type="file" (change)="onFileChange($event)" accept="application/pdf,image/*" /> -->
+  <input type="file" (change)="onFileChange($event)" accept="application/pdf" />
+    <pre>{{ extractedText | json }}</pre>
+
+  <div *ngIf="loading">Processing OCR... please wait ⏳</div>
+
+  <pre *ngIf="structuredData">{{ structuredData | json }}</pre>
+</div>
+
+
+</div>

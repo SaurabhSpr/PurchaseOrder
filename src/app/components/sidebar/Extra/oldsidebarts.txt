@@ -1,0 +1,116 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { MegaMenuModule } from 'primeng/megamenu';
+import { ButtonModule } from 'primeng/button';
+import { CommonModule } from '@angular/common';
+import { AvatarModule } from 'primeng/avatar';
+
+@Component({
+  selector: 'app-sidebar',
+  standalone: true,
+  imports: [MegaMenuModule, ButtonModule, CommonModule, AvatarModule],
+  templateUrl: './sidebar.component.html',
+  styleUrl: './sidebar.component.css'
+})
+export class SidebarComponent implements OnInit {
+  isSidebarCollapsed = false;
+  role: string | null = '';
+
+  toggleSidebar() {
+    this.isSidebarCollapsed = !this.isSidebarCollapsed;
+  }
+
+
+constructor(private router: Router, private authService: AuthService) {
+  this.role = this.authService.getUserRole();
+}
+ngOnInit() {
+  this.authService.role$.subscribe(role => {
+    this.role = role; // Update role dynamically
+  });
+}
+// empolyee start
+  navigateToHomePage(){
+    this.authService.redirectUser();
+  }
+  navigateToEmpoloyeeDashboard(){
+    this.router.navigate(['/employee-dashboard']);
+  }
+  navigateToTodaysActivities(){
+    this.router.navigate(['/todays-activities']);
+  }
+  navigateToReportPage(){
+    this.router.navigate(['/timesheet-data']);
+  }
+  navigateToTimesheet(){
+      this.router.navigate(['/timesheet']);
+    }
+
+  // empolyee end
+  navigateToEmpoloyeeTable(){
+      this.router.navigate(['/employees']);
+    }
+  // Admin & Hr start
+  navigateToAdmin(){
+    this.router.navigate(['/admin-dashboard']);
+  }
+  navigateToAttendenceReport(){
+    this.router.navigate(['/attendence']);
+  }
+  navigateToEmailBox(){
+    this.router.navigate(['/email']);
+  }
+  navigateToLeaveEmailBox(){
+    this.router.navigate(['/leave-email']);
+  }
+  navigateToPaySlip(){
+    this.router.navigate(['/payslip']);
+  }
+  navigateToHoliday(){
+    this.router.navigate(['/holiday']);
+  }
+  // Admin & Hr end
+
+
+  navigateToLogInPage(){
+    this.router.navigate(['/login']);
+  }
+  navigateToInternalExpert(){
+    this.router.navigate(['/internal-expert']);
+  }
+
+  navigateToExpert(){
+    this.router.navigate(['/expert-dashboard']);
+  }
+  
+  navigateToExternalExpert(){
+    this.router.navigate(['/external-expert']);
+  }
+
+
+  logout(): void {
+    this.authService.logout();
+    }
+
+    navigateTocustomers() {
+      this.router.navigate(['/customers']); 
+    }   
+
+  navigateToVendors() {
+      this.router.navigate(['/vendors']);
+    }
+
+    navigateToapproval() {
+      this.router.navigate(['/approval']);
+    }
+
+    navigateToSale() {
+      this.router.navigate(['/sale']);
+    }
+
+    navigateToDashboard() {
+      this.router.navigate(['/dashboard']);
+    }
+
+}

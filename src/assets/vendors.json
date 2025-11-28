@@ -1,0 +1,12 @@
+[
+  { "id": 1, "vendorName": "Tech Supplies Ltd", "city": "New York" },
+  { "id": 2, "vendorName": "Global Traders", "city": "Chicago" },
+  { "id": 3, "vendorName": "Elite Hardware", "city": "San Francisco" },
+  { "id": 4, "vendorName": "Greenfield Distributors", "city": "Boston" },
+  { "id": 5, "vendorName": "Sunrise Electronics", "city": "Houston" },
+  { "id": 6, "vendorName": "Prime Solutions", "city": "Los Angeles" },
+  { "id": 7, "vendorName": "Blue Ocean Supply", "city": "Seattle" },
+  { "id": 8, "vendorName": "NextGen Tech", "city": "Austin" },
+  { "id": 9, "vendorName": "Fast Movers", "city": "Dallas" },
+  { "id": 10, "vendorName": "Silverline Corp", "city": "Denver" }
+]

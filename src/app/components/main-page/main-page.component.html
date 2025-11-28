@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2 class="dashboard-title">PO Management System</h2>
+    <p class="dashboard-subtitle">Select a module to continue</p>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Card 1: PO Approve/Reject -->
+    <div class="module-card" (click)="navigateToPOApproveRejectPage('/po')">
+      <div class="card-icon approve">
+        <i class="pi pi-check-circle"></i>
+      </div>
+      <h3>PO Approve/Reject</h3>
+      <p>Review and approve pending purchase orders</p>
+      <span class="card-arrow">→</span>
+    </div>
+
+    <!-- Card 2: PO List & Search -->
+    <div class="module-card" (click)="navigateToPOApproveRejectPage('/po-list')">
+      <div class="card-icon search">
+        <i class="pi pi-search"></i>
+      </div>
+      <h3>PO List & Search</h3>
+      <p>View and search all purchase orders</p>
+      <span class="card-arrow">→</span>
+    </div>
+
+    <!-- Card 3: Coming Soon -->
+    <div class="module-card coming-soon">
+      <div class="card-icon locked">
+        <i class="pi pi-lock"></i>
+      </div>
+      <h3>PO Analytics</h3>
+      <p>Dashboard & reports (Coming Soon)</p>
+      <span class="card-tag">Soon</span>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="module-card coming-soon">
+      <div class="card-icon locked">
+        <i class="pi pi-chart-bar"></i>
+      </div>
+      <h3>Vendor Performance</h3>
+      <p>Track vendor delivery & quality</p>
+      <span class="card-tag">Soon</span>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="module-card coming-soon">
+      <div class="card-icon locked">
+        <i class="pi pi-history"></i>
+      </div>
+      <h3>Approval History</h3>
+      <p>View past approvals & rejections</p>
+      <span class="card-tag">Soon</span>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="module-card coming-soon">
+      <div class="card-icon locked">
+        <i class="pi pi-cog"></i>
+      </div>
+      <h3>Settings</h3>
+      <p>Configure approval workflow</p>
+      <span class="card-tag">Soon</span>
+    </div>
+  </div>
+</div>

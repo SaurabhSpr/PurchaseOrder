@@ -1,0 +1,140 @@
+aside {
+    width: 200px;
+    background: white;
+    /* border-radius: 10px; */
+    padding: 10px;
+    height:100vh;
+  }
+  .inside-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    background-color: #dbeefb;
+    border: 0.9px solid #aacfe7;
+    padding: 10px;
+  }
+  
+
+  /* newww */
+.sidebar-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.inside-sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100% !important;
+  position:relative !important;
+}
+
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-bottom: 1rem;
+}
+
+  /* new end */
+
+  /* aside {
+    background-color: #343A40;
+    color: white;
+  } */
+   .sidebar-div{
+    margin: 1% 1% 1% 1%;
+    align-items: center;
+    justify-content: center;
+   }
+  .sidebar-div a {
+    color: black;
+  }
+  .sidebar-div div:hover {
+    background-color: #6d9bcb;
+    border-radius: 10px;
+    /* padding: 5px; */
+  } 
+  .sidebar-div div {
+    padding: 10px;
+    
+  } 
+  
+  .sidebar-div p {
+    margin: 0; 
+    font-size: 1rem;
+  }
+  
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  ul li {
+    padding: 10px 0;
+  }
+  
+  ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+  }
+  button{
+    background-color: white;
+    border: none;
+    display: block;
+  }
+  
+  .btn-iconn{
+    background-color: #CACACA;
+  }
+  @media screen and (min-width:319px) and (max-width:1100px) {
+    .main-sidebar{z-index: 99;width: 100%;left: -100%;transition: all 0.2s ease;}   
+    .main-sidebar.openmobile{left: 0%;}
+    .closesidebar-icon{display: inline-block;}
+}
+
+.active-link {
+  background-color: #6d9bcb; /* light blue background */
+  border-radius: 5px;
+}
+
+.sidebar-wrapper {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-wrapper aside {
+  height: 100%;
+  width: 200px;
+  transition: width 0.2s ease-in-out;
+  background-color: white;
+}
+
+.sidebar-wrapper.collapsed aside {
+  width: 80px;
+}
+
+
+/* Optional: hide text elements when collapsed */
+.sidebar-wrapper.collapsed p {
+  display: none;
+}
+
+/* .sidebar-content{
+  margin-top: -300px;
+} */
+
+.sidebar-content {
+  margin-top: 18px;
+  flex-grow: 1.5;
+}
+
+
+
+
+

@@ -1,0 +1,97 @@
+<!-- <div class="card">
+    <p-megaMenu  [style]="{ 'border-radius': '3rem', display: 'flex','padding-bottom':'0px' }" styleClass=" surface-0">
+        <ng-template pTemplate="start">
+            <img src="./assets/images/Logomind.png" alt="" style="width: 13%; margin-left: 10px; ">
+        </ng-template>
+        <ng-template pTemplate="end">
+            <div class="menu-end">
+            <a  style="margin-top: 0px;" href="javascript:void(0);" class="notification-bell-box" >
+                <img [src]="'../../../assets/images/bellunread.svg'" class="bell-icon" alt="Notification Bell">
+            </a>
+            <a>
+                <p-avatar  image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+            </a>
+        </div>
+        </ng-template>
+    </p-megaMenu>
+</div>
+
+<p-toast></p-toast>
+
+  
+   -->
+<div class="card">
+    <p-megaMenu  [style]="{ 'border-radius': '3rem', display: 'flex','padding-bottom':'0px' }" styleClass=" surface-0">
+        <ng-template pTemplate="start">
+            <img src="./assets/images/Logomind.png" alt="" class="header-logo"
+  style="margin-left: 10px;" (click)="navigateToMainPage('/main-page')">
+        </ng-template>
+        <ng-template pTemplate="end">
+            <div class="menu-end">
+              <!-- <p-button 
+          icon="pi pi-home" 
+          [text]="true" 
+          [rounded]="true" 
+          severity="contrast"
+          class="home-btn"
+          (click)="navigateToMainPage('/main-page')"
+          pTooltip="Home" 
+          tooltipPosition="bottom">
+        </p-button> -->
+            <!-- <p-button icon="pi pi-home" [rounded]="true" [text]="true"  /> -->
+            <a (click)="navigateToMainPage('/main-page')" pTooltip="Home" tooltipPosition="left"  style="margin-top: 0px;" href="javascript:void(0);" class="notification-bell-box" >
+                <img [src]="'../../../assets/images/icons8-home.svg'" class="bell-icon" alt="Notification Bell">
+            </a>
+            <a  style="margin-top: 0px;" href="javascript:void(0);" class="notification-bell-box" >
+                <img [src]="'../../../assets/images/bellunread.svg'" class="bell-icon" alt="Notification Bell">
+            </a>
+            <a (click)="menu.toggle($event)" style="cursor: pointer;">
+                <p-avatar   image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+                
+            </a>
+            <p-menu #menu [model]="avatarMenuItems"  [popup]="true" appendTo="body"></p-menu>
+        </div>
+        </ng-template>
+    </p-megaMenu>
+</div>
+<p-toast></p-toast>
+<!-- <div class="header-container">
+  <p-megaMenu
+    [model]="items"
+    [style]="{ 'border-radius': '3rem', padding: '0.5rem 1rem' }"
+    styleClass="surface-0 shadow-2"
+  >
+    <ng-template pTemplate="start">
+      <img src="./assets/images/Logomind.png" alt="MindShare" style="height: 40px; margin-left: 10px;" />
+    </ng-template>
+
+    <ng-template pTemplate="end">
+      <div class="flex align-items-center gap-4">
+
+        <a href="javascript:void(0);" class="notification-bell-box">
+          <img [src]="'../../../assets/images/bellunread.svg'" class="bell-icon" alt="Notification Bell">
+          <span class="p-badge badge-danger" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+        </a>
+
+        <p-menu #menu [model]="avatarMenuItems" [popup]="true" appendTo="body"></p-menu>
+        <button
+          type="button"
+          pButton
+          icon="pi pi-angle-down"
+          class="p-button-text p-button-rounded avatar-btn"
+          (click)="menu.toggle($event)" 
+        >
+          <p-avatar
+            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+            shape="circle"
+            size="large"
+            class="mr-2"
+          ></p-avatar>
+          <span class="username">amolandhali9303 (You)</span>
+        </button>
+      </div>
+    </ng-template>
+  </p-megaMenu>
+</div>
+
+<p-toast></p-toast> -->

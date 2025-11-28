@@ -1,0 +1,205 @@
+<!-- <div class="p-4">
+
+<div class="search-bar-container">
+  <input type="text"
+         [(ngModel)]="query"
+         class="search-input"
+         placeholder="Ask e.g. 'latest 2 customers'..." />
+
+  <div *ngIf="isSpeaking">
+      <button class="stop-btn" (click)="stopSpeaking()"><i class="pi pi-stop-circle"></i> Pause</button>
+  </div>       
+
+  <button (click)="search()" class="search-btn">
+    <i class="pi pi-search"></i>
+  </button>
+
+  <button (click)="startListening()" class="voice-btn">
+    <i class="pi pi-microphone"></i>
+    {{ isListening ? 'Listening...' : '' }}
+  </button>
+  
+</div>
+
+
+<div *ngIf="results.length > 0; else noData" class="table-container">
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of results">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.city }}</td>
+        <td>{{ c.createdAt }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <ng-template #noData>
+    <p class="text-red-500 mt-4">No results found. Try another query.</p>
+  </ng-template>
+</div> -->
+<!-- 8888888888888888888888888888888888888888888888888888888888888888888888888888 -->
+
+<!-- <div class="p-4">
+
+  <div class="search-bar-container">
+    <input type="text"
+         [(ngModel)]="customerNumber"
+         class="search-input"
+         placeholder="Enter Customer Number" />
+    <div *ngIf="isSpeaking">
+      <button class="stop-btn" (click)="stopSpeaking()"><i class="pi pi-stop-circle"></i> Pause</button>
+  </div>
+    <button (click)="onSearch()" class="search-btn">
+        <i class="pi pi-search"></i>
+    </button>
+    <button (click)="startListening()" class="voice-btn">
+    <i class="pi pi-microphone"></i>
+    {{ isListening ? 'Listening...' : '' }}
+  </button>
+  </div>
+
+  <div *ngIf="customerData.length > 0; else noCustData" class="table-container">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Sr No</th>  
+          <th>Customer Number</th>
+          <th>Name</th>
+          <th>City</th>
+          <th>Country</th>
+          <th>Created On</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of customerData;let i = index">
+          <td>{{i+1}}</td>
+          <td>{{ c.CustomerNumber }}</td>
+          <td>{{ c.CustomerName }}</td>
+          <td>{{ c.City }}</td>
+          <td>{{ c.Country }}</td>
+          <td>{{ convertSapDate(c.CreatedOn) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noCustData>
+    <p class="text-red-500 mt-4" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p *ngIf="!errorMessage">No results found.</p>
+  </ng-template>
+
+</div> -->
+
+<!-- 0000000000000000000000000000000000000000000000000000000000000000 -->
+
+<div class="p-4">
+    <div class="search-bar-container">
+                <input type="text"
+                [(ngModel)]="searchTerm"
+                class="search-input"
+                placeholder="Search by Customer, Name, City, or Country" 
+                (keyup.enter)="onForesCustomerSearch()" />
+            <div *ngIf="isSpeaking">
+            <button class="stop-btn" (click)="stopSpeaking()"><i class="pi pi-stop-circle"></i> Pause</button>
+            </div>
+            <!-- <button (click)="onSearch()">Search</button> -->
+            <button (click)="onForesCustomerSearch()" class="search-btn">
+                <i class="pi pi-search"></i>
+            </button>
+            <button (click)="startListening()" class="voice-btn">
+            <i class="pi pi-microphone"></i>
+            {{ isListening ? 'Listening...' : '' }}
+        </button>
+    </div>
+    <div *ngIf="loading" class="loading">Loading...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <!-- <div *ngIf="results.length > 0; else noCustData" class="table-container">
+        <table  class="custom-table">
+            <thead>
+                <tr>
+                <th>Sr No</th> 
+                <th>Customer</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of results;let i = index">
+                <td>{{i+1}}</td>
+                <td>{{ item.Customer }}</td>
+                <td>{{ item.Name }}</td>
+                <td>{{ item.City }}</td>
+                <td>{{ item.Country }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div> -->
+    <div class="table-container">
+        <input
+          type="text" class="search-search-input"
+          placeholder="Search from results..."
+          [(ngModel)]="searchFilter"/>
+          <button class="export-btn" (click)="exportToExcel()">
+  <i class="pi pi-file-excel"></i> Export to Excel
+</button>
+<button class="export-btn" (click)="exportToPDF()">
+  <i class="pi pi-file-pdf"></i> Export to PDF
+</button>
+
+
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Sr No</th>
+              <th (click)="sortBy('Customer')">Customer <i class="pi pi-sort-alt"></i></th>
+              <th (click)="sortBy('Name')">Name <i class="pi pi-sort-alt"></i></th>
+              <th (click)="sortBy('City')">City <i class="pi pi-sort-alt"></i></th>
+              <th (click)="sortBy('Country')">Country</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of filteredResults; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.Customer }}</td>
+              <td>{{ item.Name }}</td>
+              <td>{{ item.City }}</td>
+              <td>{{ item.Country }}</td>
+              <td>
+  <button
+          (click)="shareViaEmail(item)"
+          class="share-btn email"
+          title="Share via Email"
+        >
+          <i class="pi pi-envelope"></i>
+        </button>
+        <button
+          (click)="shareViaWhatsApp(item)"
+          class="share-btn whatsapp"
+          title="Share via WhatsApp"
+        >
+          <i class="pi pi-whatsapp"></i>
+        </button>
+      </td>
+            </tr>
+          </tbody>
+        </table>
+    </div>
+  <ng-template #noCustData>
+    <p class="text-red-500 mt-4" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p *ngIf="!errorMessage">No results found.</p>
+  </ng-template>
+
+</div>

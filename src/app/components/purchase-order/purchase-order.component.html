@@ -1,0 +1,212 @@
+<div>
+    <div class="container p-4">
+  <h2 class="text-xl font-bold mb-3">SAP Purchase Orders</h2>
+
+  <!-- Search -->
+  <div class="flex gap-2 mb-4">
+    <input type="text"
+           [(ngModel)]="searchValue"
+           placeholder="Search by PO Number"
+           class="border p-2 w-1/3 rounded" />
+    <button class="bg-blue-500 text-black px-4 py-2 rounded">Search</button>
+    <!-- 🎤 Mic Button -->
+
+  <button style="margin-left: 1%;" class="bg-green-600 text-black px-4 py-2 rounded flex items-center gap-2" (click)="startListening()">
+    <i class="pi pi-microphone"></i> {{ isListening ? 'Listening...' : 'Speak' }}
+  </button>
+  <span *ngIf="isListening" class="text-blue-600 font-semibold">Say “Open PO sr no 3” or “Open Purchase Order 4500000005”</span>
+
+
+
+  </div>
+<div class="table-div">
+  <!-- PO Table -->
+  <table  class="w-full border-collapse border border-gray-400">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="border p-2">Sr No.</th>
+        <th class="border p-2">PO Number</th>
+        <th class="border p-2">Vendor</th>
+        <th class="border p-2">Company Code</th>
+        <th class="border p-2">Purchasing Group</th>
+        <th class="border p-2">Purchase Order Type</th>
+        <th class="border p-2">Purchase Order Date</th>
+        <th class="border p-2">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of filteredData;let i = index" (click)="openModal(po)" class="hover:bg-gray-100 cursor-pointer" style="font-size: 12px;">
+        <td class="border p-2">{{ i+1 }}</td>
+        <td class="border p-2">{{ po.PurchaseOrderNo }}</td>
+        <td class="border p-2">{{ po.Vendor.Name }}</td>
+        <td class="border p-2">{{ po.CompanyName }}</td>
+        <td class="border p-2">{{ po.PurchasingGroup }}</td>
+        <td class="border p-2">{{ po.PurchaseOrderType }}</td>
+        <td class="border p-2">{{ po.PurchaseOrderDate }}</td>
+        <td class="border p-2 text-blue-600 underline">View</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+
+
+</div>
+<!-- <p-dialog header="PO Details" [(visible)]="showModal" [modal]="true" [style]="{width: '50vw'}">
+  <div class="bg-white p-6 rounded shadow-lg w-1/2">
+    <h3 class="text-lg font-bold mb-4">Purchase Order Details</h3>
+    <table class="w-full border-collapse border border-gray-300">
+      <tr><td class="border p-2 font-bold">PO Number</td><td class="border p-2">{{ selectedPO?.PurchaseOrderNo }}</td></tr>
+      <tr><td class="border p-2 font-bold">Vendor</td><td class="border p-2">{{ selectedPO?.Vendor.Name }}</td></tr>
+      <tr><td class="border p-2 font-bold">Company Code</td><td class="border p-2">{{ selectedPO?.CompanyName }}</td></tr>
+      <tr><td class="border p-2 font-bold">Purchasing Group</td><td class="border p-2">{{ selectedPO?.PurchasingGroup }}</td></tr>
+      <tr><td class="border p-2 font-bold">Purchase Order Type</td><td class="border p-2">{{ selectedPO?.PurchaseOrderType }}</td></tr>
+    </table>
+
+    <div class="text-right mt-4">
+      <button class="bg-red-500 text-black px-4 py-2 rounded" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</p-dialog> -->
+
+<p-dialog
+  [(visible)]="showModal"
+  [modal]="true"
+  [style]="{ width: '80vw' }"
+  [breakpoints]="{ '960px': '95vw', '640px': '100vw' }"
+  header="Purchase Order Details"
+>
+  <div class="bg-white text-black p-6 text-sm">
+
+    <!-- Header Section -->
+    <div class="flex justify-between border-b border-gray-400 pb-2 mb-4" style="display: flex;">
+      <div>
+        <img src="assets/logo.png" alt="Company Logo" class="h-10 mb-2" />
+        <h2 class="text-xl font-bold">{{ selectedPO?.CompanyName }}</h2>
+        <p>{{ selectedPO?.CompanyAddress.Street }}, {{ selectedPO?.CompanyAddress.City }} - {{ selectedPO?.CompanyAddress.PostalCode }}</p>
+        <p>Phone: {{ selectedPO?.CompanyAddress.Phone }}</p>
+        <p>Email: {{ selectedPO?.CompanyAddress.Email }}</p>
+      </div>
+
+      <div class="text-right">
+        <h3 class="text-lg font-bold underline">PURCHASE ORDER</h3>
+        <table class="text-left mt-2">
+          <tr><td class="font-bold pr-3">PO No:</td><td>{{ selectedPO?.PurchaseOrderNo }}</td></tr>
+          <tr><td class="font-bold pr-3">PO Type:</td><td>{{ selectedPO?.PurchaseOrderType }}</td></tr>
+          <tr><td class="font-bold pr-3">PO Date:</td><td>{{ selectedPO?.PurchaseOrderDate | date:'dd-MM-yyyy' }}</td></tr>
+          <tr><td class="font-bold pr-3">Purchasing Group:</td><td>{{ selectedPO?.PurchasingGroup }}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vendor / Tax / Ship Info -->
+    <div class="grid grid-cols-3 gap-4 mb-4">
+      <div>
+        <h4 class="font-bold border-b border-gray-400 mb-1">Vendor</h4>
+        <p>{{ selectedPO?.Vendor.Name }}</p>
+        <p>{{ selectedPO?.Vendor.Address }}</p>
+        <p>Contact: {{ selectedPO?.Vendor.ContactPerson }}</p>
+        <p>Phone: {{ selectedPO?.Vendor.ContactPhone }}</p>
+        <p>Email: {{ selectedPO?.Vendor.ContactEmail }}</p>
+      </div>
+
+      <div>
+        <h4 class="font-bold border-b border-gray-400 mb-1">Taxation Details</h4>
+        <p>PAN No: {{ selectedPO?.TaxationDetails.PAN_No }}</p>
+        <p>GSTIN: {{ selectedPO?.TaxationDetails.GSTIN }}</p>
+      </div>
+
+      <div>
+        <h4 class="font-bold border-b border-gray-400 mb-1">Ship To</h4>
+        <p>{{ selectedPO?.ShipTo.Name }}</p>
+        <p>{{ selectedPO?.ShipTo.Street }}, {{ selectedPO?.ShipTo.City }} - {{ selectedPO?.ShipTo.PostalCode }}</p>
+        <p>Phone: {{ selectedPO?.ShipTo.Phone }}</p>
+        <p>Email: {{ selectedPO?.ShipTo.Email }}</p>
+      </div>
+    </div>
+
+    <!-- PR / Material Info -->
+    <div class="grid grid-cols-4 gap-4 mb-4 border-b border-gray-400 pb-2">
+      <p><strong>Material Type:</strong> {{ selectedPO?.MaterialType }}</p>
+      <p><strong>Version:</strong> {{ selectedPO?.Version }}</p>
+      <p><strong>PR No:</strong> {{ selectedPO?.PR_No }}</p>
+      <p><strong>PR Date:</strong> {{ selectedPO?.PR_Date | date:'dd-MM-yyyy' }}</p>
+    </div>
+
+    <!-- Item Table -->
+    <div class="overflow-x-auto mb-4">
+      <table class="w-full border-collapse border border-gray-400 text-sm">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="border border-gray-400 p-2">Item No</th>
+            <th class="border border-gray-400 p-2">Material Code</th>
+            <th class="border border-gray-400 p-2">Description</th>
+            <th class="border border-gray-400 p-2">HSN Code</th>
+            <th class="border border-gray-400 p-2">UOM</th>
+            <th class="border border-gray-400 p-2 text-right">Qty</th>
+            <th class="border border-gray-400 p-2 text-right">Rate</th>
+            <th class="border border-gray-400 p-2 text-right">Discount</th>
+            <th class="border border-gray-400 p-2 text-right">Net Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of selectedPO?.Items">
+            <td class="border p-2">{{ item.ItemNo }}</td>
+            <td class="border p-2">{{ item.MaterialCode }}</td>
+            <td class="border p-2">{{ item.Description }}</td>
+            <td class="border p-2">{{ item.HSNCode }}</td>
+            <td class="border p-2">{{ item.UOM }}</td>
+            <td class="border p-2 text-right">{{ item.Qty }}</td>
+            <td class="border p-2 text-right">{{ item.Rate | number:'1.2-2' }}</td>
+            <td class="border p-2 text-right">{{ item.DiscAmt | number:'1.2-2' }}</td>
+            <td class="border p-2 text-right">{{ item.NetAmt | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Totals Section -->
+    <div class="grid grid-cols-2 mt-4">
+      <div>
+        <p><strong>Amount in Words:</strong> {{ selectedPO?.AmountInWords }}</p>
+        <p><strong>Special Instructions:</strong> {{ selectedPO?.SpecialInstructions || 'N/A' }}</p>
+      </div>
+      <div class="text-right border border-gray-400 p-3 rounded">
+        <p>Total Qty: {{ selectedPO?.TotalQty }}</p>
+        <p>PO Value: {{ selectedPO?.TotalValue | number:'1.2-2' }} {{ selectedPO?.Currency }}</p>
+        <p>Freight Amt: {{ selectedPO?.FreightAmt | number:'1.2-2' }}</p>
+        <p>Misc Amt: {{ selectedPO?.MiscAmt | number:'1.2-2' }}</p>
+        <p class="font-bold border-t border-gray-400 mt-1 pt-1">
+          Grand Total: {{ selectedPO?.GrandTotal | number:'1.2-2' }} {{ selectedPO?.Currency }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer / Signature -->
+    <div class="mt-6 border-t border-gray-400 pt-3 grid grid-cols-3 text-center text-sm">
+      <div>
+        <p>Prepared By</p>
+        <p class="font-bold mt-1">{{ selectedPO?.PreparedBy }}</p>
+      </div>
+      <div>
+        <p>Verified By</p>
+        <p class="font-bold mt-1">{{ selectedPO?.VerifiedBy }}</p>
+      </div>
+      <div>
+        <p>Authorized Signatory</p>
+        <p class="font-bold mt-1">{{ selectedPO?.AuthorizedSignatory }}</p>
+      </div>
+    </div>
+
+    <div class="text-right mt-6">
+      <button
+        class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800"
+        (click)="closeModal()"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</p-dialog>
+

@@ -1,0 +1,98 @@
+.container-fluid {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #94C5DF;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  
+  .content {
+    display: flex;
+    flex: 1;
+  }
+  .headerComponent{
+    margin: 0px 0px 10px 0px;
+  }
+
+  .sidebar{
+    margin: 0px 10px 0px 0px;
+    /* height: 100%; */
+  }
+
+  .homepage{
+    height: 100%;
+    width: 100%;
+  }
+
+  /* .loginpage{
+    height: 100%;
+    width: 100%;
+  } */
+
+  .main-page{
+    height: 100%;
+    width: 100%;
+    background-color: white !important;
+    /* border-radius: 10px; */
+  }
+
+
+  /* Hide the menu icon on desktop */
+.menu-icon {
+  display: none;
+  font-size: 2.0rem;
+
+}
+
+@media screen and (min-width:319px) and (max-width:1100px) {
+  .sidebar {
+    margin-top: 16%;
+  }
+}
+/* Show the menu icon on mobile and position it before the header */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #f8f9fa; /* Light background for the icon */
+    border-bottom: 1px solid #ddd; /* Optional: Add a border */
+    z-index: 1000;
+    margin-right: 10px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar {
+    display: true;
+    position: fixed; /* Make sidebar fixed on mobile */
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 33%; /* Adjust width as needed */
+    background-color: white; /* Sidebar background */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); /* Add shadow for better visibility */
+    z-index: 1001; /* Ensure sidebar is above other content */
+  }
+
+  .sidebar.visible {
+    display: block;
+  }
+
+  .close-icon {
+    display: block;
+    cursor: pointer;
+    padding: 10px;
+    text-align: right; /* Align close icon to the right */
+    background-color: #f8f9fa; /* Light background for the close icon */
+    border-bottom: 1px solid #ddd; /* Optional: Add a border */
+    /* z-index: 1002; */
+  }
+
+  .close-icon i {
+    font-size: 1.5rem; /* Increase icon size */
+  }
+}

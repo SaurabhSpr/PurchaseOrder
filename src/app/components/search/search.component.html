@@ -1,0 +1,42 @@
+<div class="main">
+
+<!-- <input [(ngModel)]="query" placeholder="Search anything..." (input)="onSearch()" />
+
+<div *ngFor="let result of results">
+  <h4>{{ result.type | titlecase }}</h4>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th *ngFor="let key of objectKeys(result.data)">{{ key | titlecase }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td *ngFor="let key of objectKeys(result.data)">{{ result.data[key] }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+<input type="text" [(ngModel)]="query" (input)="onSearch()" placeholder="Search..." />
+
+<div *ngFor="let result of filteredResults">
+  <h4 [innerHTML]="highlight(result.type | titlecase)"></h4>
+  <table border="1" cellpadding="5">
+    <thead>
+      <tr>
+        <th *ngFor="let key of objectKeys(result.data)">{{ key | titlecase }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td *ngFor="let key of objectKeys(result.data)" [innerHTML]="highlight(result.data[key])"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+</div>

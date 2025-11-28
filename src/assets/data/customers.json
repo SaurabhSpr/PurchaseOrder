@@ -1,0 +1,24 @@
+[
+    {
+      "name": "John Doe",
+      "address": "123 Main St, Mumbai",
+      "gstNo": "27ABCDE1234F1Z5",
+      "panNo": "ABCDE1234F",
+      "drugLicenseNo": "DL123456"
+    },
+    {
+      "name": "Jane Smith",
+      "address": "456 Park Ave, Pune",
+      "gstNo": "27FGHIJ5678K1Z3",
+      "panNo": "FGHIJ5678K",
+      "drugLicenseNo": "DL654321"
+    },
+    {
+      "name": "Rahul Sharma",
+      "address": "789 Sector 5, Delhi",
+      "gstNo": "07LMNOP9012L1Z2",
+      "panNo": "LMNOP9012L",
+      "drugLicenseNo": "DL789012"
+    }
+  ]
+  

@@ -1,0 +1,170 @@
+<!-- <div class="flex flex-col items-center">
+  <div class="bg-white shadow-md rounded-lg p-4 w-full max-w-2xl">
+    <div class="flex items-center">
+      <input type="text"
+        [(ngModel)]="query"
+        (keyup.enter)="search()"
+        placeholder="Ask me anything... e.g. 'latest 2 customers from Pune'"
+        class="flex-1 p-3 border rounded-lg focus:ring focus:ring-blue-300" />
+
+      <button (click)="search()" class="ml-2 px-4 py-2 bg-blue-600 text-white rounded-lg shadow">
+        Search
+      </button>
+
+      <button (click)="startListening()" 
+        class="ml-2 px-4 py-2 bg-green-500 text-white rounded-lg shadow">
+        <i class="pi pi-microphone"></i>
+        {{ isListening ? 'Listening...' : 'Voice' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="results.length > 0" class="mt-6 w-full max-w-2xl bg-white shadow rounded-lg p-4">
+    <p class="text-gray-600 mb-2">Here are the results:</p>
+    <table class="table-auto border-collapse border border-gray-300 w-full text-sm">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="border border-gray-300 p-2">ID</th>
+          <th class="border border-gray-300 p-2">Name</th>
+          <th class="border border-gray-300 p-2">City</th>
+          <th class="border border-gray-300 p-2">Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of results">
+          <td class="border border-gray-300 p-2">{{ c.id }}</td>
+          <td class="border border-gray-300 p-2">{{ c.name }}</td>
+          <td class="border border-gray-300 p-2">{{ c.city }}</td>
+          <td class="border border-gray-300 p-2">{{ c.createdAt }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <p class="text-gray-500 mt-4 italic">No results found. Try asking differently.</p>
+  </ng-template>
+</div> -->
+
+
+<div class="p-4">
+  <!-- <input type="text" [(ngModel)]="query" placeholder="Ask e.g. 'latest 2 customers'..."
+    class="p-2 border rounded" />
+
+  <button (click)="search()" class="ml-2 p-2 bg-blue-500 text-black rounded"><i class="pi pi-search"></i> Search</button>
+
+  <button (click)="startListening()" class="ml-2 p-2 bg-green-500 text-black rounded"><i class="pi pi-microphone"></i>
+    {{ isListening ? 'Listening...' : 'Voice' }}
+  </button>
+ <button (click)="repeatResults()" 
+        class="ml-2 p-2 bg-purple-500 text-black rounded">
+  🔊 Speak Again
+</button> -->
+
+<div class="search-bar-container">
+  <input type="text"
+         [(ngModel)]="query"
+         class="search-input"
+         placeholder="Ask e.g. 'latest 2 customers'..." />
+
+  <div *ngIf="isSpeaking">
+      <button class="stop-btn" (click)="stopSpeaking()"><i class="pi pi-stop-circle"></i> Pause</button>
+  </div>       
+
+  <button (click)="search()" class="search-btn">
+    <i class="pi pi-search"></i>
+  </button>
+
+  <button (click)="startListening()" class="voice-btn">
+    <i class="pi pi-microphone"></i>
+    {{ isListening ? 'Listening...' : '' }}
+  </button>
+  
+
+
+  <!-- <button (click)="repeatResults()" class="repeat-btn">
+    <i class="pi pi-volume-up"></i>
+  </button> -->
+</div>
+
+
+<div *ngIf="results.length > 0; else noData" class="table-container">
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of results">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.city }}</td>
+        <td>{{ c.createdAt }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <!-- <div *ngIf="results.length > 0; else noData" class="mt-4">
+    <table class="table-auto border-collapse border border-gray-400 w-full">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="border border-gray-400 p-2">ID</th>
+          <th class="border border-gray-400 p-2">Name</th>
+          <th class="border border-gray-400 p-2">City</th>
+          <th class="border border-gray-400 p-2">Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of results">
+          <td class="border border-gray-400 p-2">{{ c.id }}</td>
+          <td class="border border-gray-400 p-2">{{ c.name }}</td>
+          <td class="border border-gray-400 p-2">{{ c.city }}</td>
+          <td class="border border-gray-400 p-2">{{ c.createdAt }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div> -->
+
+  <ng-template #noData>
+    <p class="text-red-500 mt-4">No results found. Try another query.</p>
+  </ng-template>
+</div>
+
+
+<!-- 
+<div class="p-4">
+  <input type="text" [(ngModel)]="query" placeholder="Ask e.g. 'latest 2 customers'..."
+    class="p-2 border rounded w-96" />
+
+  <button (click)="search()" class="ml-2 p-2 bg-blue-500 text-black rounded">Search</button>
+
+  <div *ngIf="results.length > 0; else noData" class="mt-4">
+    <table class="table-auto border-collapse border border-gray-400 w-full">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="border border-gray-400 p-2">ID</th>
+          <th class="border border-gray-400 p-2">Name</th>
+          <th class="border border-gray-400 p-2">City</th>
+          <th class="border border-gray-400 p-2">Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of results">
+          <td class="border border-gray-400 p-2">{{ c.id }}</td>
+          <td class="border border-gray-400 p-2">{{ c.name }}</td>
+          <td class="border border-gray-400 p-2">{{ c.city }}</td>
+          <td class="border border-gray-400 p-2">{{ c.createdAt }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <p class="text-red-500 mt-4">No results found. Try another query.</p>
+  </ng-template>
+</div> -->

@@ -1,0 +1,199 @@
+<div class="container">
+    <input type="file" (change)="onFileSelected($event)" accept="application/pdf" />
+
+    <div>
+  <div *ngIf="structuredData" class="purchase-order">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <h2>biorad<sup>medisys</sup></h2>
+        <p class="tagline">science for people</p>
+      </div>
+      <div class="order-info">
+        <p><strong>Purchase Order No:</strong> {{ structuredData.header.purchaseOrderNo }}</p>
+        <p><strong>Purchase Order Type:</strong> {{ structuredData.header.purchaseOrderType }}</p>
+        <p><strong>Purchase Order Date:</strong> {{ structuredData.header.purchaseOrderDate }}</p>
+        <p><strong>Purchasing Group:</strong> {{ structuredData.header.purchasingGroup }}</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">PURCHASE ORDER</h3>
+
+    <!-- Vendor / BillTo / ShipTo -->
+    <div class="section-columns">
+      <div>
+        <h4>Vendor</h4>
+        <p>{{ structuredData.vendor.name }}</p>
+        <p>{{ structuredData.vendor.address }}</p>
+        <p><strong>Contact Person:</strong> {{ structuredData.vendor.contact }}</p>
+        <p><strong>Contact No:</strong> {{ structuredData.vendor.contactNo }}</p>
+        <p><strong>Email:</strong> {{ structuredData.vendor.email }}</p>
+      </div>
+      <div>
+        <h4>Bill To</h4>
+        <p>{{ structuredData.billTo.name }}</p>
+        <p>{{ structuredData.billTo.address }}</p>
+        <p><strong>Phone:</strong> {{ structuredData.billTo.phoneNo }}</p>
+        <p><strong>Email:</strong> {{ structuredData.billTo.email }}</p>
+      </div>
+      <div>
+        <h4>Ship To</h4>
+        <p>{{ structuredData.shipTo.name }}</p>
+        <p>{{ structuredData.shipTo.address }}</p>
+        <p><strong>Phone:</strong> {{ structuredData.shipTo.phoneNo }}</p>
+        <p><strong>Email:</strong> {{ structuredData.shipTo.email }}</p>
+      </div>
+    </div>
+
+    <!-- Items Table -->
+    <h4 class="section-title">Material Details</h4>
+    <table class="po-table">
+      <thead>
+        <tr>
+          <th>Sr. No</th>
+          <th>Material No</th>
+          <th>Description</th>
+          <th>HSN</th>
+          <th>ETA</th>
+          <th>UOM</th>
+          <th>Qty</th>
+          <th>Rate (EUR)</th>
+          <th>Amount (EUR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of structuredData.items">
+          <td>{{ item.srNo }}</td>
+          <td>{{ item.materialNo }}</td>
+          <td>{{ item.descriptionofMaterial }}</td>
+          <td>{{ item.hsnCode }}</td>
+          <td>{{ item.etaDate }}</td>
+          <td>{{ item.uom }}</td>
+          <td>{{ item.ordQty }}</td>
+          <td>{{ item.ratePerUnit | number:'1.2-2' }}</td>
+          <td>{{ item.amount | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals">
+      <p><strong>Total Qty:</strong> {{ structuredData.totals.totalQty }}</p>
+      <p><strong>Total (EUR):</strong> {{ structuredData.totals.total }}</p>
+      <p><strong>P & F:</strong> {{ structuredData.totals['p&f'] }}</p>
+      <p><strong>Freight Amt:</strong> {{ structuredData.totals.freightAmt }}</p>
+      <p><strong>Misc Amt:</strong> {{ structuredData.totals.miscAmt }}</p>
+      <p><strong>Grand Total (EUR):</strong> {{ structuredData.totals.grandTotal }}</p>
+      <p><strong>Amount in Words:</strong> {{ structuredData.totals.amountInWords }}</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div>
+        <p><strong>Prepared By:</strong> {{ structuredData.footer.preparedBy }}</p>
+        <p><strong>Verified By:</strong> {{ structuredData.footer.verifiedBy }}</p>
+        <p><strong>Authorized Signatory:</strong> {{ structuredData.footer.authorizedSignatory }}</p>
+      </div>
+    </div>
+
+    <!-- Terms -->
+    <div class="terms">
+      <h4 class="section-title">Terms & Conditions</h4>
+      <pre class="terms-text">{{ structuredData.terms }}</pre>
+    </div>
+  </div>
+</div>
+
+
+    <!-- <div>
+      <div *ngIf="structuredData" class="purchase-order">
+      
+        <div class="header">
+          <div class="logo">
+            <h2>biorad<sup>medisys</sup></h2>
+            <p class="tagline">science for people</p>
+          </div>
+          <div class="order-info">
+            <p><strong>Purchase Order No:</strong> {{ structuredData.header.purchaseOrderNo }}</p>
+            <p><strong>Purchase Order Type:</strong> {{ structuredData.header.purchaseOrderType }}</p>
+            <p><strong>Purchase Order Date:</strong> {{ structuredData.header.purchaseOrderDate }}</p>
+            <p><strong>Purchasing Group:</strong> {{ structuredData.header.purchasingGroup }}</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">PURCHASE ORDER</h3>
+
+        <div class="section-columns">
+          <div>
+            <h4>Vendor</h4>
+            <p>{{ structuredData.vendor.name }}</p>
+            <p>{{ structuredData.vendor.address }}</p>
+            <p><strong>Contact Person:</strong> {{ structuredData.vendor.contact }}</p>
+            <p><strong>Contact No:</strong> {{ structuredData.vendor.contactNo }}</p>
+            <p><strong>Email:</strong> {{ structuredData.vendor.email }}</p>
+          </div>
+          <div>
+            <h4>Bill To</h4>
+            <p>{{ structuredData.billTo }}</p>
+          </div>
+          <div>
+            <h4>Ship To</h4>
+            <p>{{ structuredData.billTo }}</p> 
+          </div>
+        </div>
+
+        <h4 class="section-title">Material Details</h4>
+        <table class="po-table">
+          <thead>
+            <tr>
+              <th>Sr. No</th>
+              <th>Material No</th>
+              <th>Description</th>
+              <th>HSN</th>
+              <th>ETA</th>
+              <th>Qty</th>
+              <th>Rate (EUR)</th>
+              <th>Amount (EUR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of structuredData.items">
+              <td>{{ item.srNo }}</td>
+              <td>{{ item.materialNo }}</td>
+              <td>{{ item.description }}</td>
+              <td>{{ item.hsn }}</td>
+              <td>{{ item.eta }}</td>
+              <td>{{ item.qty }}</td>
+              <td>{{ item.rate }}</td>
+              <td>{{ item.rate * item.qty | number: '1.2-2' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="totals">
+          <p><strong>Total Qty:</strong> {{ structuredData.totals.totalQty }}</p>
+          <p><strong>Total (EUR):</strong> {{ structuredData.totals.totalEUR }}</p>
+          <p><strong>Freight Amt:</strong> {{ structuredData.totals.freight }}</p>
+          <p><strong>Misc Amt:</strong> {{ structuredData.totals.misc }}</p>
+          <p><strong>Grand Total (EUR):</strong> {{ structuredData.totals.grandTotal }}</p>
+          <p><strong>Amount in Words:</strong> {{ structuredData.totals.amountInWords }}</p>
+        </div>
+
+        <div class="footer">
+          <div>
+            <p><strong>Prepared By:</strong> {{ structuredData.footer.preparedBy }}</p>
+            <p><strong>Verified By:</strong> {{ structuredData.footer.verifiedBy }}</p>
+            <p><strong>Authorized Signatory:</strong> {{ structuredData.footer.authorizedSignatory }}</p>
+          </div>
+        </div>
+
+        <div class="terms">
+          <h4 class="section-title">Terms & Conditions</h4>
+          <pre class="terms-text">{{ structuredData.terms }}</pre>
+        </div>
+      </div>
+
+
+    </div> -->
+</div>

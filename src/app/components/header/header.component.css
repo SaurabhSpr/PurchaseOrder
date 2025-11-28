@@ -1,0 +1,251 @@
+header {
+    background-color: white;
+    color: black;
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .card{
+    background-color: white !important;
+    
+  }
+  .header-logo {
+  width: 13%;           /* Keep your desired width */
+  max-height: 212px;     /* Prevent height increase */
+  object-fit: contain;  /* Keep proportions */
+  transform: scale(1.6); /* ZOOM IN LOGO */
+  transform-origin: left center;
+  margin-top: 2px;      
+  margin-bottom: 2px;
+}
+@media (max-width: 768px) {
+  .header-logo {
+    width: 20% !important;
+    transform: scale(1.4);
+  }
+}
+  
+  ::ng-deep.p-megamenu {
+    border-radius: 10px !important;
+    display: flex;
+    border: none;
+    background-color: white;
+  }
+  button{
+    background-color: #CACACA;
+  }
+
+  
+  .btn-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-icon i {
+    font-size: 2rem; 
+}
+
+.header-right-icon{
+  justify-content: space-between;
+  display: flex;
+}
+.header-right-icon button{
+  margin-left: 5%;
+}
+
+.notification-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.notification-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.notification-list li:last-child {
+  border-bottom: none;
+}
+
+.timestamp {
+  font-size: 12px;
+  color: gray;
+}
+
+.notification-footer {
+  text-align: right;
+  padding-top: 10px;
+}
+img, svg {
+  vertical-align: baseline !important;
+  margin-right: 10px;
+}
+.p-button-danger {
+  background-color: #d9534f;
+  border-color: #d43f3a;
+}
+
+ .notification-header {
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+.timestamp {
+  color: gray;
+  font-size: 0.8em;
+} 
+
+::ng-deep.p-card .p-card-content {
+  padding: 0.2rem 0;
+}
+::ng-deep.p-card .p-card-body {
+  padding: 0.1rem;
+  
+}
+::ng-deep.p-card {
+  background: #ffffff;
+  color: #212529;
+  background-color: #FFFFFF;
+  margin: 2%;
+}
+
+:host ::ng-deep.notification-card-read .p-card {
+  border: 1px solid #dcdcdc !important;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1) !important;
+  background-color: white;
+}
+:host ::ng-deep.notification-card-unread .p-card {
+  border: 1px solid #dcdcdc !important;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1) !important; 
+  background-color: #d4d6d7;
+  padding: 5px;
+}
+:host ::ng-deep.notification-card .p-card {
+  border: 1px solid #dcdcdc !important;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1) !important; 
+  
+}
+
+@media screen and (min-width:319px) and (max-width:1100px) {
+  .menu-end {display: flex;align-items: center;gap: 10px;}
+
+}
+
+
+/* === DROPDOWN MENU STYLE (Like your image) === */
+/* ::ng-deep .p-menu.p-menu-overlay {
+  background: bisque !important;
+  border: 1px solid #444 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  padding: 0.5rem 0;
+  min-width: 220px;
+  margin-top: 8px;
+}
+
+::ng-deep .p-menu .p-menuitem-link {
+  padding: 0.75rem 1rem !important;
+  border-radius: 8px !important;
+  margin: 0 0.5rem;
+  color: #e0e0e0 !important;
+} */
+
+
+/* REMOVE PADDING FROM p-menu <ul> */
+/* ::ng-deep .p-menu.p-menu-overlay {
+  padding: 0 !important; 
+}
+
+::ng-deep .p-menu .p-menu-list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+::ng-deep .p-menu .p-menuitem {
+  margin: 0 !important;
+} */
+
+/* Optional: Add your own spacing via padding on links */
+/* ::ng-deep .p-menu .p-menuitem-link {
+  text-decoration: none !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 8px !important;
+  margin: 0.25rem 0.5rem !important;
+} */
+
+/* nwwww */
+/* ::ng-deep .p-menu .p-menuitem-link:hover {
+  background: red !important;  
+  border-radius: 10px !important;
+}
+
+::ng-deep .p-menu .p-menuitem-link:focus {
+  background: #ffd54f !important;
+  outline: none !important;
+  box-shadow: none !important;
+} */
+
+/* CLEAN DROPDOWN – NO WHITE SQUARE, PERFECT ROUNDED HOVER */
+::ng-deep .p-menu.p-menu-overlay {
+  background: #fff8e1 !important;
+  border: 2px solid #ffb300 !important;
+  border-radius: 16px !important;
+  padding: 8px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  min-width: 200px;
+}
+
+::ng-deep .p-menu .p-menu-list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+::ng-deep .p-menu .p-menuitem {
+  margin: 0 !important;
+  background: transparent !important; /* Important! */
+}
+
+::ng-deep .p-menu .p-menuitem:hover {
+  background: transparent !important;
+}
+
+::ng-deep .p-menu .p-menuitem-link {
+  padding: 0.75rem 1.2rem !important;
+  margin: 4px 8px !important;
+  border-radius: 12px !important;
+  color: #333 !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .p-menu .p-menuitem-link:hover {
+  background: #ffe082 !important;
+  color: #d84315 !important;
+}
+
+::ng-deep .p-menu .p-menuitem-link:focus {
+  background: #ffd54f !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .p-menu .p-menuitem-icon {
+  color: #ff8f00 !important;
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+
+::ng-deep .p-menu-separator {
+  background: #ffb300 !important;
+  height: 2px !important;
+  margin: 8px 16px !important;
+}

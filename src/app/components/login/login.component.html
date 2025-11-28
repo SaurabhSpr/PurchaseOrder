@@ -1,0 +1,44 @@
+<!-- <div class="login-container">
+  <h2>Login</h2>
+
+  <form (submit)="login()">
+    <label>Username</label>
+    <input type="text" [(ngModel)]="username" name="username" required />
+
+    <label>Password</label>
+    <input type="password" [(ngModel)]="password" name="password" required />
+
+    <button type="submit">Login</button>
+
+    <p *ngIf="error" style="color:red;">{{ error }}</p>
+  </form>
+</div> -->
+  
+  <!-- new  -->
+<div class="login-page-main-wrapper">
+    <div class="login-form-box"> 
+        <div class="login-form-bg">
+            <form (submit)="login()">
+                <!-- <h2 class="login-form-title">Login</h2> -->
+                 <div style="display: flex;">
+                    <h2 class="login-form-title">Login</h2>
+                    <img src="./assets/images/Logomind.png" alt="" style="width: 40%; margin-left: 10px; ">
+                 </div>
+                <div class="vg-form-group">
+                    <label class="login-label">Username</label>
+                    <input type="text" class="login-input" placeholder="Enter username"  [(ngModel)]="username" name="username" required >
+                </div>
+                <div class="vg-form-group">
+                    <label class="login-label">Password</label>                       
+                    <input type="password" class="login-input pdr-pass" placeholder="Enter Password" [(ngModel)]="password" name="password" required>
+                </div>
+
+                
+                <div class="login-form-btn">
+                    <button type="submit" class="login-btn">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<p-toast></p-toast>

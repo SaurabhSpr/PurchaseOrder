@@ -1,0 +1,91 @@
+.container {
+  max-height: 600px;      /* limit height to 800px */
+  overflow-y: auto; 
+  padding: 20px;
+  width: 100%;
+}
+
+/* pdf css style */
+.purchase-order {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+  border: 1px solid #ccc;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo h2 {
+  color: #4375c2;
+  margin: 0;
+}
+
+.logo .tagline {
+  font-size: 12px;
+  color: #888;
+}
+
+.section-title {
+  margin-top: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+.section-columns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.section-columns > div {
+  width: 32%;
+}
+
+.po-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.po-table th,
+.po-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.po-table th {
+  background-color: #f0f0f0;
+}
+
+.totals {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.terms {
+  margin-top: 30px;
+}
+
+.terms-text {
+  background: #f9f9f9;
+  padding: 10px;
+  white-space: pre-wrap;
+  font-size: 12px;
+  border: 1px solid #ddd;
+}

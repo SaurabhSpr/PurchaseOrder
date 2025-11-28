@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VoiceSearch</string>
+    <string name="title_activity_main">VoiceSearch</string>
+    <string name="package_name">com.myapp.voiceapp</string>
+    <string name="custom_url_scheme">com.myapp.voiceapp</string>
+</resources>

@@ -1,0 +1,158 @@
+<div class="main-container">
+  <!-- MAIN SPLIT LAYOUT -->
+  <div class="content-layout">
+    <!-- LEFT: PO Cards List -->
+    <div class="left-panel">
+      <div style="margin-top: 2%;">
+        <div class="search-section">
+          <input
+            type="text"
+            [(ngModel)]="searchValue"
+            (input)="searchPO()"
+            placeholder="Search..."
+            class="search-input search-new"
+          />
+          <button class="speak-btn" (click)="manualCommandStart()">
+            <i class="pi pi-microphone"></i> 
+            {{ recognitionState === 'command' ? 'Listening...' : 'Speak' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <h5>SAP Purchase Orders</h5>
+      </div>
+
+      <div class="cards-container">
+        <div
+          class="po-card"
+          *ngFor="let po of filteredDataa; let i = index"
+          [class.selected]="selectedPO?.Purchase_Order === po.Purchase_Order"
+          (click)="selectPO(po)"
+          (mouseenter)="hoveredPO = po"
+          (mouseleave)="hoveredPO = null"
+        >
+          <div class="card-header">
+            <div class="sr-no-badge">
+              {{ i + 1 + (currentPage * pageSize) }}
+            </div>
+            <p><strong>PO NO:</strong> {{ po.Purchase_Order }}</p>
+            <span class="date">
+              {{ (po.Date ? (po.Date | sapDate) : 'Date Not Available') }}
+            </span>
+          </div>
+
+          <div class="card-body">
+            <p><strong>VENDOR:</strong> {{ po.Name1 }}</p>
+            <p><strong>AMOUNT:</strong> {{ po.Total_amount }} {{ po.Currency_Key }}</p>
+            <p><strong>Type:</strong> {{ po.Purchasing_Doc_Type }}- {{ po.Purch_doc_desc }}</p>
+            
+            <div class="approval-status">
+              <p><strong>Purchase Grp:</strong> {{ po.Purchasing_Group }}- {{ po.Purchase_group_desc }}</p>
+              <div class="status-dots">
+                <span class="dot" [class.filled]="getApprovalLevel(po) >= 1"></span>
+                <span class="dot" [class.filled]="getApprovalLevel(po) >= 2"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="quick-actions" 
+               [class.visible]="hoveredPO === po"
+               (click)="$event.stopPropagation()">
+            <button class="qa-btn approve" (click)="quickApprove(po)" title="Approve">
+              <i class="pi pi-check"></i>
+            </button>
+            <button class="qa-btn reject" (click)="quickReject(po)" title="Reject">
+              <i class="pi pi-times"></i>
+            </button>
+            <button class="qa-btn speak" (click)="quickSpeak(po)" title="Read Aloud">
+              <i class="pi pi-volume-up"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="custom-pagination">
+        <button 
+          class="page-btn prev" 
+          (click)="onPreviousPage()" 
+          [disabled]="currentPage === 0"
+          [class.disabled]="currentPage === 0">
+          <i class="pi pi-caret-left"></i>
+        </button>
+        <span class="page-info">Page {{ currentPage + 1 }}</span>
+        <button 
+          class="page-btn next" 
+          (click)="onNextPage()" 
+          [disabled]="filteredDataa.length < pageSize"
+          [class.disabled]="filteredDataa.length < pageSize">
+          <i class="pi pi-caret-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: PO Details -->
+    <div class="right-panel">
+      <!-- 🔥 FLOATING LISTENING ANIMATION -->
+      <div class="voice-assistant-floating" *ngIf="isListeningToUser">
+        <div class="listening-card">
+          <div class="wave-container">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+          <div class="listening-status">
+            <i class="pi pi-microphone listening-mic"></i>
+            <span class="status-text">Listening...</span>
+          </div>
+          <div class="live-text" *ngIf="currentTranscription">
+            "{{ currentTranscription }}"
+          </div>
+          <div class="hint-text">
+            Try: "Show PO 1" • "Search PO for Intertake" • "Approve"
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!selectedPO" class="no-selection">
+        <p>Select a Purchase Order to view details</p>
+      </div>
+
+      <div *ngIf="selectedPO" class="po-details">
+        <h4>Purchase Order: {{selectedPO.Purchase_Order}}</h4>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="text-center py-5">
+          <i class="pi pi-spin pi-spinner" style="font-size: 2.5rem; color: #8b46ff;"></i>
+          <p style="margin-top: 16px; font-size: 18px;">
+            Loading PO {{ selectedPO?.Purchase_Order }}...
+          </p>
+        </div>
+
+        <!-- PDF Viewer -->
+        <div *ngIf="!loading && pdfUrl" class="pdf-viewer">
+          <iframe [src]="pdfUrl" width="100%" height="600" style="border:none;"></iframe>
+        </div>
+
+        <!-- Action Buttons -->
+        <div *ngIf="!loading && pdfUrl" class="action-buttons">
+          <button class="btn-approve" (click)="approvePo()" [disabled]="!canApprovePO">
+            1 Approve
+          </button>
+          <button class="btn-reject" (click)="rejectPo()" [disabled]="!canApprovePO">
+            2 Reject
+          </button>
+          <button class="btn-closed" (click)="closePdfView()">
+            3 Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>
